@@ -196,7 +196,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,248,247,.92);backdro
 .req{margin-top:72px;scroll-margin-top:72px}
 .req .h3{margin-bottom:12px}
 .req .det{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
-/* 06 · цены: таблица Basic / Plus (Олег 23.10); Plus — колонка с подложкой */
+/* 06 · цены: таблица Basic / Plus / Premium; Plus — колонка с подложкой (на нём пробный месяц) */
 .prices{padding-top:0}
 .pricepanel{padding:56px;border-radius:32px;background:var(--accent-soft)}
 .phead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 64px;align-items:end}
@@ -212,10 +212,10 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,248,247,.92);backdro
 .ptab .fc{vertical-align:bottom;font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-d)}
 .ptab tbody th{font-weight:500;color:var(--text)}
 .ptab tbody tr:last-child>*{border-bottom:0}
-.ptab .pl{width:29%;padding-top:24px;padding-bottom:20px;vertical-align:bottom}
-.ptab .plus,.ptab td:last-child{background:var(--accent-softer)}
+.ptab .pl{width:19.5%;padding-top:24px;padding-bottom:20px;vertical-align:bottom}
+.ptab .plus,.ptab td:nth-child(3){background:var(--accent-softer)}
 .ptab .plus{border-radius:18px 18px 0 0}
-.ptab tbody tr:last-child td:last-child{border-radius:0 0 18px 18px}
+.ptab tbody tr:last-child td:nth-child(3){border-radius:0 0 18px 18px}
 .pl>span{display:block}
 .pl .pbadge{display:inline-block;margin-bottom:10px;padding:3px 11px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:700}
 .pk{font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--accent-d)}
@@ -227,6 +227,10 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,248,247,.92);backdro
 .pnote{margin-top:6px;font-size:15px;font-weight:500;color:var(--text-2)}
 .pnote .nw{white-space:nowrap}
 .psms{margin-top:8px;font-size:15px;font-weight:600;color:var(--accent-d)}
+.pl .pbadge.soon{background:#fff;color:var(--accent-d);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.pl .psoon{margin-top:16px;font-size:15px;font-weight:600;color:var(--text-2)}
+.ptab td.soon{font-size:14px;font-weight:700;color:var(--accent-d)}
+.ptab td.soon span{display:inline-block;padding:3px 10px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--accent);background:#fff}
 .ptab td.y{color:var(--accent)}
 .ptab td.n{color:#6f8288}
 .ptab td.t{font-size:15px;font-weight:600;color:var(--deep)}
@@ -302,6 +306,8 @@ footer{padding:48px 0 32px;background:var(--bg)}
 .fb .langs a.on{color:var(--accent-d)}
 
 @media (max-width:1400px){.nav a{padding:0 6px;font-size:14.5px}.hdr-cta.dl,.hdr-cta.acc{padding:0 12px}.hdr-cta.dl span,.hdr-cta.acc span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* цены: пока колонка уже 1200 px, три столбца тарифов уже 192 px — «MDL / lună» под числом */
+@media (max-width:1247px){.pp{white-space:normal}.per{display:block;margin-top:4px}}
 @media (max-width:1020px){
 .nav,.hdr-cta{display:none}.mobmenu{display:inline-flex}
 .sec{padding:80px 0}.hero{padding:56px 0 0}
@@ -310,6 +316,14 @@ footer{padding:48px 0 32px;background:var(--bg)}
 .feat4,.feat4.n5,.steps4,.det,.req .det{grid-template-columns:repeat(2,minmax(0,1fr))}
 .feat4.n5>:last-child:nth-child(odd){grid-column:1/-1}
 .pricepanel{padding:36px}.ptab-card{padding:8px 18px 18px}
+/* четыре столбца уже не входят (замер 768 px: по 119 px на тариф, цена налезала): название строки — над
+   тремя ячейками на всю ширину */
+.ptab,.ptab thead,.ptab tbody{display:block}
+.ptab thead tr,.ptab tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ptab .fc{display:none}
+.ptab .pl{width:auto}
+.ptab tbody th{grid-column:1/-1;padding:14px 2px 2px;border-bottom:0;font-weight:600;color:var(--deep)}
+.ptab td{padding-top:6px}
 .law .two .scheme{order:2}
 .tabs{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{padding:4px 8px;line-height:1.25}.tabs button:last-child{grid-column:span 2}
 }
@@ -333,13 +347,16 @@ footer{padding:48px 0 32px;background:var(--bg)}
 .phead,.ptrial{padding:0 12px}
 .phead .seg{max-width:none}
 .ptab-card{margin-top:24px;padding:0 8px 14px;border-radius:20px}
-.ptab th,.ptab td{padding:12px 4px;font-size:15px}
-.ptab .pl{width:33%;padding-top:16px}
-.ptab .plus{border-radius:14px 14px 0 0}.ptab tbody tr:last-child td:last-child{border-radius:0 0 14px 14px}
-.pl .pbadge{margin-bottom:8px;padding:2px 8px;border-radius:10px;font-size:12px}
-.pk{font-size:12px}.pn{font-size:22px}.ps,.pnote,.psms{font-size:13px}
+.ptab th,.ptab td{padding:6px 4px 12px;font-size:14px}
+.ptab .pl{padding:14px 4px 12px}
+.ptab tbody th{padding:12px 2px 2px;font-size:14.5px}
+.ptab .plus{border-radius:14px 14px 0 0}.ptab tbody tr:last-child td:nth-child(3){border-radius:0 0 14px 14px}
+.pl .pbadge{margin-bottom:8px;padding:2px 8px;border-radius:10px;font-size:11.5px}
+.pk{font-size:11px}.pn{font-size:21px}.ps,.pnote,.psms,.pl .psoon{font-size:12.5px;line-height:1.35}
+.pp{white-space:normal}
 .price{font-size:28px}.per{display:block;margin-top:4px;font-size:13px}
-.ptab td.t{font-size:14px}
+.ptab td.t{font-size:13px}
+.ptab td.soon{font-size:12px}.ptab td.soon span{padding:2px 8px}
 .pfine{padding:0 4px}
 .ptrial .go,.ptrial .btn{width:100%}
 .ft nav{grid-template-columns:minmax(0,1fr)}
@@ -509,7 +526,7 @@ footer{padding:48px 0 32px;background:var(--bg)}
 <p>Pas opțional. Registrul este unul singur: nu instalați programul și pe al doilea calculator — ar fi o evidență separată, goală.</p>
 <ol><li>Pe calculatorul cu programul: <span class="ui">Setări</span> › <span class="ui">Acces din rețea</span> › <span class="ui">Activează accesul</span>. Programul repornește.</li><li>Dacă apare butonul <span class="ui">Creează regula de firewall</span>, apăsați-l și confirmați în Windows.</li><li>Notați adresa afișată, de forma <code>http://192.168.x.x:8088/admin</code>. Pagina arată și un cod QR pentru telefon.</li><li>Pe al doilea calculator deschideți adresa în Chrome sau Edge. La <span class="ui">Alegeți persoana</span> alegeți-vă numele, introduceți PIN-ul și salvați pagina la favorite.</li></ol>
 <div class="call warn"><b>Atenție</b><p>Accesul din rețea se activează doar când toate PIN-urile au cel puțin 6 cifre.</p></div>
-<p>Câteva lucruri se fac doar pe calculatorul cu programul: copia de rezervă pe stick, folderul copiilor de rezervă, restaurarea din copie, criptarea și foaia ei de recuperare, utilizatorii, exporturile în Excel (lista pacienților, registrul), importul pacienților din fișier, importul stocului și mișcările stocului în Excel, importul listei de prețuri din fișier, conectarea contului Google, mutarea evenimentelor din Google în jurnal deodată și automat. Din rețea paginile lor se pot citi, dar nu schimba — în locul butoanelor scrie că acțiunea se face doar pe calculatorul principal.</p>
+<p>Câteva lucruri se fac doar pe calculatorul cu programul: copia de rezervă pe stick, folderul copiilor de rezervă, restaurarea din copie, criptarea și foaia ei de recuperare, utilizatorii, exporturile în Excel (lista pacienților, registrul), importul pacienților din fișier, importul stocului și mișcările stocului în Excel, importul listei de prețuri din fișier, conectarea contului Google, mutarea evenimentelor din Google în jurnal deodată și automat, conectarea calendarelor medicilor în Google și ce arată evenimentele lor. Din rețea paginile lor se pot citi, dar nu schimba — în locul butoanelor scrie că acțiunea se face doar pe calculatorul principal.</p>
 <p>Calculatorul cu programul trebuie să fie pornit, iar programul — deschis sau lângă ceas. Telefonul se conectează la fel, prin Wi-Fi-ul clinicii: scanați codul QR.</p>
 </section>
 <section class="gs" id="sms"><div class="gh"><span class="gn">09</span><h2>Memento-uri SMS</h2></div>
@@ -556,7 +573,7 @@ footer{padding:48px 0 32px;background:var(--bg)}
 <p><span class="ui">Pacienți</span> › <span class="ui">Adaugă pacient</span>: nume, telefon (sau <span class="ui">fără telefon</span>), data nașterii, e-mail (opțional), medicul curant. Același telefon nu creează un dublu — se deschide fișa existentă. Lista întreagă dintr-un tabel se aduce cu <span class="ui">Importă</span> (pasul 10).</p>
 <h3>Prima programare</h3>
 <p>Trei căi duc la același rezultat:</p>
-<ul><li>butonul <span class="ui">Programare nouă</span> din bara de sus (Ctrl+N): dată, oră și minute, medic, serviciu și <span class="ui">Durată</span> (de la sine — durata serviciului), numele și telefonul pacientului — după telefon programarea intră în fișa existentă, altfel se creează un pacient nou;</li><li>clic pe un loc liber din grilă, în <span class="ui">Panoul principal</span> sau în <span class="ui">Programări</span> — medicul și ora sunt deja alese, minutele se potrivesc în fereastră; fila <span class="ui">Notiță / blocare</span> blochează ora;</li><li>din fișa pacientului, butonul <span class="ui">Programează</span> — arată doar intervalele libere.</li></ul>
+<ul><li>butonul <span class="ui">Programare nouă</span> din bara de sus (Ctrl+N): dată, oră și minute, medic, serviciu și <span class="ui">Durată</span> (de la sine — durata serviciului) și pacientul: în câmpul <span class="ui">Nume, telefon sau nr. fișei</span> alegeți fișa lui din listă (după nume, telefon sau IDNP) sau scrieți numele și telefonul unui pacient nou — fișa lui se creează la salvare;</li><li>clic pe un loc liber din grilă, în <span class="ui">Panoul principal</span> sau în <span class="ui">Programări</span> — medicul și ora sunt deja alese, minutele se potrivesc în fereastră; fila <span class="ui">Notiță / blocare</span> blochează ora;</li><li>din fișa pacientului, butonul <span class="ui">Programează</span> — arată doar intervalele libere.</li></ul>
 <figure class="frame gshot"><img src="shots/guide-programare.webp" alt="Programare nouă în DentPilot™: dată, oră, medic, serviciu, durată, pacient" width="2200" height="1380" loading="lazy"></figure>
 <h3>Grila registrului</h3>
 <p>Liniile grilei marchează orele, iar diviziunile — sferturile de oră. O programare poate începe din 5 în 5 minute (:00 – :55) și ocupă pe grilă exact cât durează: o vizită de 15 minute este un rând scurt, nu o jumătate de oră. La <span class="ui">Durată</span> sunt valorile obișnuite, iar <span class="ui">Altă durată…</span> primește orice durată din 5 în 5 minute, cel mult 240.</p>

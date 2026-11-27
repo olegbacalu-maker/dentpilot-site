@@ -196,7 +196,7 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,248,247,.92);backdro
 .req{margin-top:72px;scroll-margin-top:72px}
 .req .h3{margin-bottom:12px}
 .req .det{grid-template-columns:repeat(4,minmax(0,1fr));gap:0 32px}
-/* 06 · цены: таблица Basic / Plus (Олег 23.10); Plus — колонка с подложкой */
+/* 06 · цены: таблица Basic / Plus / Premium; Plus — колонка с подложкой (на нём пробный месяц) */
 .prices{padding-top:0}
 .pricepanel{padding:56px;border-radius:32px;background:var(--accent-soft)}
 .phead{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:24px 64px;align-items:end}
@@ -212,10 +212,10 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,248,247,.92);backdro
 .ptab .fc{vertical-align:bottom;font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-d)}
 .ptab tbody th{font-weight:500;color:var(--text)}
 .ptab tbody tr:last-child>*{border-bottom:0}
-.ptab .pl{width:29%;padding-top:24px;padding-bottom:20px;vertical-align:bottom}
-.ptab .plus,.ptab td:last-child{background:var(--accent-softer)}
+.ptab .pl{width:19.5%;padding-top:24px;padding-bottom:20px;vertical-align:bottom}
+.ptab .plus,.ptab td:nth-child(3){background:var(--accent-softer)}
 .ptab .plus{border-radius:18px 18px 0 0}
-.ptab tbody tr:last-child td:last-child{border-radius:0 0 18px 18px}
+.ptab tbody tr:last-child td:nth-child(3){border-radius:0 0 18px 18px}
 .pl>span{display:block}
 .pl .pbadge{display:inline-block;margin-bottom:10px;padding:3px 11px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:700}
 .pk{font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--accent-d)}
@@ -227,6 +227,10 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,248,247,.92);backdro
 .pnote{margin-top:6px;font-size:15px;font-weight:500;color:var(--text-2)}
 .pnote .nw{white-space:nowrap}
 .psms{margin-top:8px;font-size:15px;font-weight:600;color:var(--accent-d)}
+.pl .pbadge.soon{background:#fff;color:var(--accent-d);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.pl .psoon{margin-top:16px;font-size:15px;font-weight:600;color:var(--text-2)}
+.ptab td.soon{font-size:14px;font-weight:700;color:var(--accent-d)}
+.ptab td.soon span{display:inline-block;padding:3px 10px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--accent);background:#fff}
 .ptab td.y{color:var(--accent)}
 .ptab td.n{color:#6f8288}
 .ptab td.t{font-size:15px;font-weight:600;color:var(--deep)}
@@ -302,6 +306,8 @@ footer{padding:48px 0 32px;background:var(--bg)}
 .fb .langs a.on{color:var(--accent-d)}
 
 @media (max-width:1400px){.nav a{padding:0 6px;font-size:14.5px}.hdr-cta.dl,.hdr-cta.acc{padding:0 12px}.hdr-cta.dl span,.hdr-cta.acc span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* цены: пока колонка уже 1200 px, три столбца тарифов уже 192 px — «MDL / lună» под числом */
+@media (max-width:1247px){.pp{white-space:normal}.per{display:block;margin-top:4px}}
 @media (max-width:1020px){
 .nav,.hdr-cta{display:none}.mobmenu{display:inline-flex}
 .sec{padding:80px 0}.hero{padding:56px 0 0}
@@ -310,6 +316,14 @@ footer{padding:48px 0 32px;background:var(--bg)}
 .feat4,.feat4.n5,.steps4,.det,.req .det{grid-template-columns:repeat(2,minmax(0,1fr))}
 .feat4.n5>:last-child:nth-child(odd){grid-column:1/-1}
 .pricepanel{padding:36px}.ptab-card{padding:8px 18px 18px}
+/* четыре столбца уже не входят (замер 768 px: по 119 px на тариф, цена налезала): название строки — над
+   тремя ячейками на всю ширину */
+.ptab,.ptab thead,.ptab tbody{display:block}
+.ptab thead tr,.ptab tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ptab .fc{display:none}
+.ptab .pl{width:auto}
+.ptab tbody th{grid-column:1/-1;padding:14px 2px 2px;border-bottom:0;font-weight:600;color:var(--deep)}
+.ptab td{padding-top:6px}
 .law .two .scheme{order:2}
 .tabs{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}.tabs button{padding:4px 8px;line-height:1.25}.tabs button:last-child{grid-column:span 2}
 }
@@ -333,13 +347,16 @@ footer{padding:48px 0 32px;background:var(--bg)}
 .phead,.ptrial{padding:0 12px}
 .phead .seg{max-width:none}
 .ptab-card{margin-top:24px;padding:0 8px 14px;border-radius:20px}
-.ptab th,.ptab td{padding:12px 4px;font-size:15px}
-.ptab .pl{width:33%;padding-top:16px}
-.ptab .plus{border-radius:14px 14px 0 0}.ptab tbody tr:last-child td:last-child{border-radius:0 0 14px 14px}
-.pl .pbadge{margin-bottom:8px;padding:2px 8px;border-radius:10px;font-size:12px}
-.pk{font-size:12px}.pn{font-size:22px}.ps,.pnote,.psms{font-size:13px}
+.ptab th,.ptab td{padding:6px 4px 12px;font-size:14px}
+.ptab .pl{padding:14px 4px 12px}
+.ptab tbody th{padding:12px 2px 2px;font-size:14.5px}
+.ptab .plus{border-radius:14px 14px 0 0}.ptab tbody tr:last-child td:nth-child(3){border-radius:0 0 14px 14px}
+.pl .pbadge{margin-bottom:8px;padding:2px 8px;border-radius:10px;font-size:11.5px}
+.pk{font-size:11px}.pn{font-size:21px}.ps,.pnote,.psms,.pl .psoon{font-size:12.5px;line-height:1.35}
+.pp{white-space:normal}
 .price{font-size:28px}.per{display:block;margin-top:4px;font-size:13px}
-.ptab td.t{font-size:14px}
+.ptab td.t{font-size:13px}
+.ptab td.soon{font-size:12px}.ptab td.soon span{padding:2px 8px}
 .pfine{padding:0 4px}
 .ptrial .go,.ptrial .btn{width:100%}
 .ft nav{grid-template-columns:minmax(0,1fr)}
@@ -509,7 +526,7 @@ footer{padding:48px 0 32px;background:var(--bg)}
 <p>Шаг по желанию. Журнал один: не устанавливайте программу на второй компьютер — получится отдельная, пустая картотека.</p>
 <ol><li>На компьютере с программой: <span class="ui">Setări</span> › <span class="ui">Acces din rețea</span> › <span class="ui">Activează accesul</span>. Программа перезапустится.</li><li>Если появится кнопка <span class="ui">Creează regula de firewall</span>, нажмите её и подтвердите в Windows.</li><li>Запишите показанный адрес вида <code>http://192.168.x.x:8088/admin</code>. На странице есть и QR-код для телефона.</li><li>На втором компьютере откройте адрес в Chrome или Edge. В <span class="ui">Alegeți persoana</span> выберите своё имя, введите PIN и сохраните страницу в закладки.</li></ol>
 <div class="call warn"><b>Внимание</b><p>Доступ по сети включается, только когда у всех PIN не меньше 6 цифр.</p></div>
-<p>Несколько действий выполняются только на компьютере с программой: копия на флешку, папка резервных копий, восстановление из копии, шифрование и его лист восстановления, пользователи, выгрузки в Excel (список пациентов, журнал), импорт пациентов из файла, импорт склада и движения склада в Excel, импорт прайса из файла, подключение аккаунта Google, перенос событий из Google в журнал пачкой и автоматически. По сети эти страницы можно посмотреть, но не изменить — вместо кнопок написано, что действие выполняется только на главном компьютере.</p>
+<p>Несколько действий выполняются только на компьютере с программой: копия на флешку, папка резервных копий, восстановление из копии, шифрование и его лист восстановления, пользователи, выгрузки в Excel (список пациентов, журнал), импорт пациентов из файла, импорт склада и движения склада в Excel, импорт прайса из файла, подключение аккаунта Google, перенос событий из Google в журнал пачкой и автоматически, подключение календарей врачей в Google и что видно в их событиях. По сети эти страницы можно посмотреть, но не изменить — вместо кнопок написано, что действие выполняется только на главном компьютере.</p>
 <p>Компьютер с программой должен быть включён, а программа — открыта или у часов. Телефон подключается так же, через Wi-Fi клиники: отсканируйте QR-код.</p>
 </section>
 <section class="gs" id="sms"><div class="gh"><span class="gn">09</span><h2>SMS-напоминания</h2></div>
@@ -556,7 +573,7 @@ footer{padding:48px 0 32px;background:var(--bg)}
 <p><span class="ui">Pacienți</span> › <span class="ui">Adaugă pacient</span>: имя, телефон (или <span class="ui">fără telefon</span>), дата рождения, e-mail (по желанию), лечащий врач. Тот же телефон не создаёт дубль — откроется существующая карточка. Весь список из таблицы переносится кнопкой <span class="ui">Importă</span> (шаг 10).</p>
 <h3>Первая запись</h3>
 <p>Три пути ведут к одному результату:</p>
-<ul><li>кнопка <span class="ui">Programare nouă</span> в верхней панели (Ctrl+N): дата, час и минуты, врач, услуга и <span class="ui">Durată</span> (сама подставляется длительность услуги), имя и телефон пациента — по телефону запись попадёт в существующую карточку, иначе создастся новый пациент;</li><li>клик по свободному месту сетки на <span class="ui">Panoul principal</span> или в <span class="ui">Programări</span> — врач и час уже выбраны, минуты уточняются в окне; вкладка <span class="ui">Notiță / blocare</span> блокирует время;</li><li>из карточки пациента кнопкой <span class="ui">Programează</span> — показывает только свободные окна.</li></ul>
+<ul><li>кнопка <span class="ui">Programare nouă</span> в верхней панели (Ctrl+N): дата, час и минуты, врач, услуга и <span class="ui">Durată</span> (сама подставляется длительность услуги) и пациент: в поле <span class="ui">Nume, telefon sau nr. fișei</span> выберите его карточку из списка (по имени, телефону или IDNP) или впишите имя и телефон нового пациента — карточка создастся при сохранении;</li><li>клик по свободному месту сетки на <span class="ui">Panoul principal</span> или в <span class="ui">Programări</span> — врач и час уже выбраны, минуты уточняются в окне; вкладка <span class="ui">Notiță / blocare</span> блокирует время;</li><li>из карточки пациента кнопкой <span class="ui">Programează</span> — показывает только свободные окна.</li></ul>
 <figure class="frame gshot"><img src="shots/guide-programare.webp" alt="Новая запись в DentPilot™: дата, время, врач, услуга, длительность, пациент" width="2200" height="1380" loading="lazy"></figure>
 <h3>Сетка журнала</h3>
 <p>Линии сетки отмечают часы, деления — четверти часа. Запись может начинаться каждые 5 минут (:00 – :55) и занимает на сетке ровно столько, сколько длится: визит на 15 минут — короткая строка, а не полчаса. В <span class="ui">Durată</span> — обычные значения, а <span class="ui">Altă durată…</span> принимает любую длительность, кратную 5 минутам, не больше 240.</p>

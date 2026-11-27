@@ -213,9 +213,13 @@ header{position:sticky;top:0;z-index:30;background:rgba(246,248,247,.92);backdro
 .ptab .fc{vertical-align:bottom;font-size:14px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-d)}
 .ptab tbody th{font-weight:500;color:var(--text)}
 .ptab tbody tr:last-child>*{border-bottom:0}
-.ptab .pl{width:19.5%;padding-top:24px;padding-bottom:20px;vertical-align:bottom}
+/* шапка — три строки (.pr-n название, .pr-s формула, .pr-p цена): цены на одной линии при любом тексте выше */
+.ptab .pl{width:19.5%;padding-top:0;padding-bottom:0;vertical-align:top}
+.ptab .pr-n .pl{padding-top:24px;vertical-align:bottom}
+.ptab .pr-p .pl{padding-bottom:20px}
+.ptab .pr-n .pl,.ptab .pr-s .pl{border-bottom:0}
 .ptab .plus,.ptab td:nth-child(3){background:var(--accent-softer)}
-.ptab .plus{border-radius:18px 18px 0 0}
+.ptab .pr-n .plus{border-radius:18px 18px 0 0}
 .ptab tbody tr:last-child td:nth-child(3){border-radius:0 0 18px 18px}
 .pl>span{display:block}
 .pl .pbadge{display:inline-block;margin-bottom:10px;padding:3px 11px;border-radius:999px;background:var(--accent);color:#fff;font-size:14px;font-weight:700}
@@ -323,6 +327,7 @@ footer{padding:48px 0 32px;background:var(--bg)}
 .ptab thead tr,.ptab tbody tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
 .ptab .fc{display:none}
 .ptab .pl{width:auto}
+.ptab .pr-n .pl{display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .ptab tbody th{grid-column:1/-1;padding:14px 2px 2px;border-bottom:0;font-weight:600;color:var(--deep)}
 .ptab td{padding-top:6px}
 .law .two .scheme{order:2}
@@ -349,9 +354,9 @@ footer{padding:48px 0 32px;background:var(--bg)}
 .phead .seg{max-width:none}
 .ptab-card{margin-top:24px;padding:0 8px 14px;border-radius:20px}
 .ptab th,.ptab td{padding:6px 4px 12px;font-size:14px}
-.ptab .pl{padding:14px 4px 12px}
+.ptab .pl{padding:0 4px}.ptab .pr-n .pl{padding-top:14px}.ptab .pr-p .pl{padding-bottom:12px}
 .ptab tbody th{padding:12px 2px 2px;font-size:14.5px}
-.ptab .plus{border-radius:14px 14px 0 0}.ptab tbody tr:last-child td:nth-child(3){border-radius:0 0 14px 14px}
+.ptab .pr-n .plus{border-radius:14px 14px 0 0}.ptab tbody tr:last-child td:nth-child(3){border-radius:0 0 14px 14px}
 .pl .pbadge{margin-bottom:8px;padding:2px 8px;border-radius:10px;font-size:11.5px}
 .pk{font-size:11px}.pn{font-size:21px}.ps,.pnote,.psms,.pl .psoon{font-size:12.5px;line-height:1.35}
 .pp{white-space:normal}
@@ -652,7 +657,7 @@ footer{padding:48px 0 32px;background:var(--bg)}
       <div class="ptab-card">
         <table class="ptab">
           <caption class="sr">Variantele abonamentului DentPilot™</caption>
-          <thead><tr><th scope="col" class="fc">Ce include</th><th scope="col" class="pl"><span class="pk">DentPilot™</span><span class="pn">Basic</span><span class="ps">fără modulul SMS</span><span class="pp"><span class="price" data-m="400" data-y="4 400">400</span> <span class="per">MDL / <span data-m="lună" data-y="an">lună</span></span></span><span class="pnote"><span data-m="sau" data-y="≈">sau</span> <span class="nw" data-m="4 400 MDL/an" data-y="367 MDL/lună">4 400 MDL/an</span></span></th><th scope="col" class="pl plus"><span class="pbadge">Luna de probă</span><span class="pk">DentPilot™</span><span class="pn">Plus</span><span class="ps">cu modulul SMS</span><span class="pp"><span class="price" data-m="600" data-y="6 600">600</span> <span class="per">MDL / <span data-m="lună" data-y="an">lună</span></span></span><span class="pnote"><span data-m="sau" data-y="≈">sau</span> <span class="nw" data-m="6 600 MDL/an" data-y="550 MDL/lună">6 600 MDL/an</span></span><span class="psms">30 SMS gratuite în luna de probă</span></th><th scope="col" class="pl"><span class="pk">DentPilot™</span><span class="pn">Premium</span><span class="ps">cu modulul SMS și calendarele medicilor în Google</span><span class="pp"><span class="price" data-m="800" data-y="8 800">800</span> <span class="per">MDL / <span data-m="lună" data-y="an">lună</span></span></span><span class="pnote"><span data-m="sau" data-y="≈">sau</span> <span class="nw" data-m="8 800 MDL/an" data-y="733 MDL/lună">8 800 MDL/an</span></span></th></tr></thead>
+          <thead><tr class="pr-n"><th scope="col" class="fc" rowspan="3">Ce include</th><th scope="col" class="pl"><span class="pk">DentPilot™</span><span class="pn">Basic</span></th><th scope="col" class="pl plus"><span class="pbadge">Luna de probă</span><span class="pk">DentPilot™</span><span class="pn">Plus</span></th><th scope="col" class="pl"><span class="pk">DentPilot™</span><span class="pn">Premium</span></th></tr><tr class="pr-s"><th class="pl"><span class="ps">fără modulul SMS</span></th><th class="pl plus"><span class="ps">cu modulul SMS</span></th><th class="pl"><span class="ps">cu modulul SMS și calendarele medicilor în Google</span></th></tr><tr class="pr-p"><th class="pl"><span class="pp"><span class="price" data-m="400" data-y="4 400">400</span> <span class="per">MDL / <span data-m="lună" data-y="an">lună</span></span></span><span class="pnote"><span data-m="sau" data-y="≈">sau</span> <span class="nw" data-m="4 400 MDL/an" data-y="367 MDL/lună">4 400 MDL/an</span></span></th><th class="pl plus"><span class="pp"><span class="price" data-m="600" data-y="6 600">600</span> <span class="per">MDL / <span data-m="lună" data-y="an">lună</span></span></span><span class="pnote"><span data-m="sau" data-y="≈">sau</span> <span class="nw" data-m="6 600 MDL/an" data-y="550 MDL/lună">6 600 MDL/an</span></span><span class="psms">30 SMS gratuite în luna de probă</span></th><th class="pl"><span class="pp"><span class="price" data-m="800" data-y="8 800">800</span> <span class="per">MDL / <span data-m="lună" data-y="an">lună</span></span></span><span class="pnote"><span data-m="sau" data-y="≈">sau</span> <span class="nw" data-m="8 800 MDL/an" data-y="733 MDL/lună">8 800 MDL/an</span></span></th></tr></thead>
           <tbody>
             <tr><th scope="row">Agenda, fișele, odontograma 3D</th><td class="y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Inclus</span></td><td class="y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Inclus</span></td><td class="y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Inclus</span></td></tr>
             <tr><th scope="row">Plan de tratament, deviz, Servicii și tarife</th><td class="y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Inclus</span></td><td class="y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Inclus</span></td><td class="y"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="sr">Inclus</span></td></tr>

@@ -1,47 +1,74 @@
-/* Google Analytics — ONLY after the visitor says yes (Legea 195/2024).
-   Until "Accept" nothing is fetched from Google and no cookie is set; the
-   choice lives in localStorage, not in a cookie.
-   GA_ID empty = this file does nothing: no banner, no "Setări cookie" link.
-   A banner with no tracker behind it would tell the visitor a lie. */
+/* Google Analytics and Google Ads — ONLY after the visitor says yes (Legea 195/2024).
+   Until "Accept" nothing is fetched from Google and no Google cookie is set.
+   The choice lives in the dp_consent cookie on dentpilot.md: the clinic account
+   (cloud.dentpilot.md) reads the same answer and does not ask twice; it loads
+   the Ads tag only on its registration confirmation page.
+   GA_ID and ADS_ID empty = this file does nothing: no banner, no "Setări cookie"
+   link. A banner with no tracker behind it would tell the visitor a lie. */
 (function () {
   var GA_ID = 'G-LQ7S2EG89M';
-  var KEY = 'dp-consent-v1';
+  var ADS_ID = 'AW-18609293874';
+  var KEY = 'dp_consent';
+  var OLD = 'dp-consent-v1'; // analytics only; a "yes" there did not cover ads
+  var DAYS = 365;
   var ru = (document.documentElement.lang || '').indexOf('ru') === 0;
   var T = ru ? {
-    text: 'Мы используем Google Analytics, чтобы видеть, сколько посетителей у сайта и какие страницы они читают. Аналитические cookie ставятся только с вашего согласия.',
+    text: 'Мы используем Google Analytics, чтобы видеть, сколько посетителей у сайта, и Google Ads, чтобы знать, какая реклама приводит клиники к регистрации. Их cookie ставятся только с вашего согласия.',
     yes: 'Принять', no: 'Отказаться', more: 'Подробнее'
   } : {
-    text: 'Folosim Google Analytics ca să vedem câți vizitatori are site-ul și ce pagini citesc. Cookie-urile de analiză se pun doar cu acordul dvs.',
+    text: 'Folosim Google Analytics, ca să vedem câți vizitatori are site-ul, și Google Ads, ca să aflăm ce reclame ne aduc clinici înregistrate. Cookie-urile lor se pun doar cu acordul dvs.',
     yes: 'Accept', no: 'Refuz', more: 'Detalii'
   };
+  var host = location.hostname;
+  var parent = /(^|\.)dentpilot\.md$/.test(host) ? 'dentpilot.md' : '';
 
-  function get() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
-  function put(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+  function put(v) {
+    document.cookie = KEY + '=' + v + '; path=/; max-age=' + DAYS * 86400 + '; samesite=lax' +
+      (parent ? '; domain=' + parent : '') + (location.protocol === 'https:' ? '; secure' : '');
+    try { localStorage.removeItem(OLD); } catch (e) {}
+  }
+  function get() {
+    var m = document.cookie.match(/(?:^|;\s*)dp_consent=(granted|denied)/);
+    if (m) return m[1];
+    var old = null;
+    try { old = localStorage.getItem(OLD); } catch (e) {}
+    // an earlier "no" stays a no; an earlier "yes" is asked again, ads are a new purpose
+    if (old === 'denied') { put('denied'); return 'denied'; }
+    return null;
+  }
 
   function load() {
     if (window.dpGA) return;
     window.dpGA = true;
-    var s = document.createElement('script');
-    s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
-    document.head.appendChild(s);
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    // privacy.html promises exactly this: no ad signals, cookies <= 13 months
-    window.gtag('config', GA_ID, {
-      allow_google_signals: false,
-      allow_ad_personalization_signals: false,
-      cookie_expires: 395 * 86400
+    // Consent Mode v2: the tag only ever loads after "Accept", and remarketing is never granted
+    window.gtag('consent', 'default', {
+      ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'denied'
     });
+    window.gtag('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', analytics_storage: 'granted' });
+    window.gtag('js', new Date());
+    if (GA_ID) {
+      // privacy.html promises exactly this: no ad signals, cookies <= 13 months
+      window.gtag('config', GA_ID, {
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false,
+        cookie_expires: 395 * 86400
+      });
+    }
+    if (ADS_ID) window.gtag('config', ADS_ID, { allow_ad_personalization_signals: false });
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + (GA_ID || ADS_ID);
+    document.head.appendChild(s);
   }
 
-  // Withdrawal must undo what was set: GA cookies sit on the bare domain
+  // Withdrawal must undo what was set: GA and Ads cookies sit on the bare domain
   function wipe() {
-    var host = location.hostname, bare = host.replace(/^www\./, '');
+    var bare = host.replace(/^www\./, '');
     document.cookie.split(';').forEach(function (c) {
       var n = c.split('=')[0].trim();
-      if (n.indexOf('_ga') !== 0) return;
+      if (n.indexOf('_ga') !== 0 && n.indexOf('_gcl') !== 0) return;
       ['', host, '.' + bare].forEach(function (d) {
         document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : '');
       });
@@ -81,15 +108,16 @@
       if (v === 'granted') load();
       else if (window.dpGA) {
         // switch gtag off FIRST: on unload it rewrites _ga_<ID> (seen 09-24)
-        window['ga-disable-' + GA_ID] = true;
+        if (GA_ID) window['ga-disable-' + GA_ID] = true;
+        window.gtag('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', analytics_storage: 'denied' });
         wipe();
         location.reload();
-      }
+      } else wipe();
     });
     document.body.appendChild(box);
   }
 
-  if (!GA_ID) return;
+  if (!GA_ID && !ADS_ID) return;
   function init() {
     var links = document.querySelectorAll('[data-dp-consent]');
     for (var i = 0; i < links.length; i++) {

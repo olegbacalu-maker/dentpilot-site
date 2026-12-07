@@ -89,7 +89,9 @@
       '.dp-cc>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
       '.dp-cc button{font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:6px 14px;border-radius:9px;cursor:pointer;border:1px solid #0E9F8A}' +
       '.dp-cc button[data-v=denied]{background:#FFFFFF;color:#0B7F70}' +
-      '.dp-cc button[data-v=granted]{background:#0E9F8A;color:#FFFFFF}' +
+      // the site's main-button color: white on it is about 5:1, on #0E9F8A it was 3.3:1
+      '.dp-cc button[data-v=granted]{background:#0f7b8a;border-color:#0f7b8a;color:#FFFFFF}' +
+      '.dp-cc button[data-v=granted]:hover{background:#0c6a77;border-color:#0c6a77}' +
       // 1152px = the content width of the home page, so the text lines up with it
       '@media (min-width:640px){.dp-cc{flex-direction:row;align-items:center;gap:24px;padding:12px 24px;padding:12px max(24px,calc(50% - 576px)) calc(12px + env(safe-area-inset-bottom,0px))}' +
       '.dp-cc p{flex:1;font-size:14px;line-height:1.45}.dp-cc>div{flex:none}.dp-cc button{min-width:128px;min-height:40px}}' +

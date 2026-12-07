@@ -13,10 +13,10 @@
   var DAYS = 365;
   var ru = (document.documentElement.lang || '').indexOf('ru') === 0;
   var T = ru ? {
-    text: 'Мы используем Google Analytics, чтобы видеть, сколько посетителей у сайта, и Google Ads, чтобы знать, какая реклама приводит клиники к регистрации. Их cookie ставятся только с вашего согласия.',
+    text: 'Google Analytics (статистика посещений) и Google Ads (оценка рекламы) загружаются и ставят cookie только с вашего согласия.',
     yes: 'Принять', no: 'Отказаться', more: 'Подробнее'
   } : {
-    text: 'Folosim Google Analytics, ca să vedem câți vizitatori are site-ul, și Google Ads, ca să aflăm ce reclame ne aduc clinici înregistrate. Cookie-urile lor se pun doar cu acordul dvs.',
+    text: 'Google Analytics (statistica vizitelor) și Google Ads (măsurarea reclamei) se încarcă și pun cookie-uri doar cu acordul dvs.',
     yes: 'Accept', no: 'Refuz', more: 'Detalii'
   };
   var host = location.hostname;
@@ -80,15 +80,19 @@
     if (box) { box.hidden = false; return; }
     var css = document.createElement('style');
     css.textContent =
-      '.dp-cc{position:fixed;left:16px;right:16px;bottom:16px;z-index:1000;max-width:520px;box-sizing:border-box;background:#FFFFFF;border:1px solid #E6EDEB;border-radius:14px;box-shadow:0 2px 6px rgba(11,43,38,.06),0 24px 60px -16px rgba(11,43,38,.28);padding:18px 20px;font-family:inherit;color:#16232B}' +
+      // a thin strip at the bottom: on a phone the price line and the main button of the first screen stay visible
+      '.dp-cc{position:fixed;left:0;right:0;bottom:0;z-index:1000;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#FFFFFF;border-top:1px solid #E6EDEB;box-shadow:0 -12px 32px -16px rgba(11,43,38,.28);font-family:inherit;color:#16232B}' +
       '.dp-cc[hidden]{display:none}' +
-      '.dp-cc p{margin:0;font-size:14.5px;line-height:1.55;color:#384850}' +
+      '.dp-cc p{margin:0;font-size:13px;line-height:1.4;color:#384850}' +
       '.dp-cc a{color:#0B7F70}' +
-      '.dp-cc div{display:flex;gap:10px;margin-top:14px}' +
-      // equal size on purpose: saying no must be as easy as saying yes
-      '.dp-cc button{flex:1;font:inherit;font-size:15px;font-weight:600;padding:11px 16px;border-radius:10px;cursor:pointer;border:1px solid #0E9F8A}' +
+      // two equal grid columns on purpose: saying no must be as easy as saying yes
+      '.dp-cc>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
+      '.dp-cc button{font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:6px 14px;border-radius:9px;cursor:pointer;border:1px solid #0E9F8A}' +
       '.dp-cc button[data-v=denied]{background:#FFFFFF;color:#0B7F70}' +
       '.dp-cc button[data-v=granted]{background:#0E9F8A;color:#FFFFFF}' +
+      // 1152px = the content width of the home page, so the text lines up with it
+      '@media (min-width:640px){.dp-cc{flex-direction:row;align-items:center;gap:24px;padding:12px 24px;padding:12px max(24px,calc(50% - 576px)) calc(12px + env(safe-area-inset-bottom,0px))}' +
+      '.dp-cc p{flex:1;font-size:14px;line-height:1.45}.dp-cc>div{flex:none}.dp-cc button{min-width:128px;min-height:40px}}' +
       // never on paper: the declaration is printed to PDF from this very page,
       // and a banner that is still open would land on top of the signature
       '@media print{.dp-cc{display:none}}';

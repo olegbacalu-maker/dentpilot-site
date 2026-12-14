@@ -711,7 +711,16 @@ footer{padding:48px 0 32px;background:var(--bg)}
 .phone{width:270px}.phone .scr{height:500px}.phone.lock .scr{min-height:0}.phone .lk .tm{font-size:54px}
 .lvls .g{grid-template-columns:minmax(0,1fr)}
 }
+.wafab{position:fixed;z-index:25;right:24px;bottom:24px;display:inline-flex;align-items:center;justify-content:center;gap:10px;width:56px;height:56px;border-radius:28px;background:var(--accent);color:#fff;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px rgba(11,58,64,.25)}
+.wafab span{display:none}
+.wafab:hover{background:var(--accent-d)}
+.wafab:focus-visible{outline:3px solid var(--deep);outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.wafab.off{opacity:0;visibility:hidden}
+@media (min-width:1800px){.wafab{width:auto;padding:0 22px 0 16px}.wafab span{display:inline}}
+@media (max-width:640px){.wafab{right:16px;bottom:16px}}
+@media print{.wafab{display:none}}
 @media (prefers-reduced-motion:no-preference){
+.wafab{transition:opacity .15s ease,visibility .15s}
 .rv{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
 .rv.in{opacity:1;transform:none}
 }</style>
@@ -747,6 +756,7 @@ footer{padding:48px 0 32px;background:var(--bg)}
 </header>
 
 <main>
+<a class="wafab" href="https://wa.me/37360508048" target="_blank" rel="noopener" aria-label="Напишите нам в WhatsApp (откроется в новой вкладке)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5L4.64 16.25A8.5 8.5 0 1 1 7.75 19.36z"/><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2" transform="translate(12 12) scale(.48) translate(-11.5 -12.5)" fill="currentColor" stroke="none"/></svg><span>Напишите нам в WhatsApp</span></a>
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
@@ -1036,6 +1046,17 @@ $$('.rtab').forEach(function(b){b.addEventListener('click',function(){$$('.rtab'
 function faq(id){var q=/^faq-q\d+$/.test(id)&&document.getElementById(id);if(q&&q.getAttribute('aria-expanded')!=='true')q.click()}
 $$('a[href^="#faq-q"]').forEach(function(a){a.addEventListener('click',function(){faq(a.getAttribute('href').slice(1))})});
 window.addEventListener('load',function(){if(location.hash)faq(location.hash.slice(1))});
+/* кнопка WhatsApp: над открытым баннером кук; прячется, где легла бы на кнопку или ссылку страницы */
+var fab=document.querySelector('.wafab'),HIT='a,button,input,select,textarea,label,summary,[role=tab],[role=button]',wait=0;
+function place(){wait=0;var cc=document.querySelector('.dp-cc'),h=cc&&!cc.hidden?cc.offsetHeight:0;
+fab.style.bottom=h?(h+16)+'px':'';var r=fab.getBoundingClientRect(),q=r.height/2,cy=r.top+q,P=[],off=false,i,x,y;
+for(i=0;i<24;i++){x=Math.cos(i*Math.PI/12)*(q-1);P.push([(x<0?r.left+q:r.right-q)+x,cy+Math.sin(i*Math.PI/12)*(q-1)])}
+for(x=r.left+4;x<r.right;x+=6)for(y=r.top+4;y<r.bottom;y+=6){i=Math.min(Math.max(x,r.left+q),r.right-q);if((x-i)*(x-i)+(y-cy)*(y-cy)<q*q)P.push([x,y])}
+fab.style.pointerEvents='none';for(i=0;i<P.length&&!off;i++){var el=document.elementFromPoint(P[i][0],P[i][1]);off=!!(el&&el.closest(HIT))}
+fab.style.pointerEvents='';fab.classList.toggle('off',off)}
+function ask(){if(!wait){wait=1;requestAnimationFrame(place)}}
+if(fab){addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);addEventListener('load',ask);
+new MutationObserver(ask).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','aria-expanded']});ask()}
 /* появление разделов; без IntersectionObserver — сразу видно */
 var rv=$$('.rv');
 if(!('IntersectionObserver' in window)){rv.forEach(function(el){el.classList.add('in')});return}

@@ -1046,8 +1046,8 @@ $$('.rtab').forEach(function(b){b.addEventListener('click',function(){$$('.rtab'
 function faq(id){var q=/^faq-q\d+$/.test(id)&&document.getElementById(id);if(q&&q.getAttribute('aria-expanded')!=='true')q.click()}
 $$('a[href^="#faq-q"]').forEach(function(a){a.addEventListener('click',function(){faq(a.getAttribute('href').slice(1))})});
 window.addEventListener('load',function(){if(location.hash)faq(location.hash.slice(1))});
-/* кнопка WhatsApp: над открытым баннером кук; прячется, где легла бы на кнопку или ссылку страницы */
-var fab=document.querySelector('.wafab'),HIT='a,button,input,select,textarea,label,summary,[role=tab],[role=button]',wait=0;
+/* кнопка WhatsApp: над открытым баннером кук; прячется, где легла бы на кнопку или ссылку страницы и на таблицу цен */
+var fab=document.querySelector('.wafab'),HIT='a,button,input,select,textarea,label,summary,[role=tab],[role=button],.ptab-card',wait=0;
 function place(){wait=0;var cc=document.querySelector('.dp-cc'),h=cc&&!cc.hidden?cc.offsetHeight:0;
 fab.style.bottom=h?(h+16)+'px':'';var r=fab.getBoundingClientRect(),q=r.height/2,cy=r.top+q,P=[],off=false,i,x,y;
 for(i=0;i<24;i++){x=Math.cos(i*Math.PI/12)*(q-1);P.push([(x<0?r.left+q:r.right-q)+x,cy+Math.sin(i*Math.PI/12)*(q-1)])}

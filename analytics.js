@@ -123,6 +123,14 @@
     document.body.appendChild(box);
   }
 
+  // Download clicks: the program downloads without an account, so registrations alone miss them.
+  // Analytics only (send_to) and only after "Accept"; privacy.html § 2 names this event.
+  function downloads(e) {
+    var a = e.target.closest && e.target.closest('a[href^="https://cloud.dentpilot.md/descarca"]');
+    if (!a || !GA_ID || !window.dpGA || get() !== 'granted') return;
+    window.gtag('event', 'descarcare', { send_to: GA_ID });
+  }
+
   if (!GA_ID && !ADS_ID) return;
   function init() {
     var links = document.querySelectorAll('[data-dp-consent]');
@@ -130,6 +138,7 @@
       links[i].hidden = false;
       links[i].addEventListener('click', function (e) { e.preventDefault(); banner(); });
     }
+    document.addEventListener('click', downloads);
     var v = get();
     if (v === 'granted') load();
     else if (v === 'denied') wipe(); // leftovers of an earlier yes, if any

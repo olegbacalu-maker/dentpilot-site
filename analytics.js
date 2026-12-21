@@ -84,7 +84,7 @@
       '.dp-cc{position:fixed;left:0;right:0;bottom:0;z-index:1000;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;padding:10px 16px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));background:#FFFFFF;border-top:1px solid #E6EDEB;box-shadow:0 -12px 32px -16px rgba(11,43,38,.28);font-family:inherit;color:#16232B}' +
       '.dp-cc[hidden]{display:none}' +
       '.dp-cc p{margin:0;font-size:13px;line-height:1.4;color:#384850}' +
-      '.dp-cc a{color:#0B7F70}' +
+      '.dp-cc a{color:#0B7F70;text-decoration:underline;text-underline-offset:2px}' +
       // two equal grid columns on purpose: saying no must be as easy as saying yes
       '.dp-cc>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}' +
       '.dp-cc button{font:inherit;font-size:14px;font-weight:600;min-height:38px;padding:6px 14px;border-radius:9px;cursor:pointer;border:1px solid #0E9F8A}' +

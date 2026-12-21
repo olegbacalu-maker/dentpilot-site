@@ -85,4 +85,36 @@
     <lastmod>2026-12-21</lastmod>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://dentpilot.md/trecerea.html</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://dentpilot.md/trecerea.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dentpilot.md/trecerea-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dentpilot.md/trecerea.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dentpilot.md/trecerea-ru.html</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://dentpilot.md/trecerea.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dentpilot.md/trecerea-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dentpilot.md/trecerea.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dentpilot.md/legea-195.html</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://dentpilot.md/legea-195.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dentpilot.md/legea-195-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dentpilot.md/legea-195.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://dentpilot.md/legea-195-ru.html</loc>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://dentpilot.md/legea-195.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://dentpilot.md/legea-195-ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://dentpilot.md/legea-195.html"/>
+    <lastmod>2026-12-21</lastmod>
+    <priority>0.7</priority>
+  </url>
 </urlset>
